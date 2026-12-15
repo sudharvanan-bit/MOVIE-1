@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210f25">
+<title>A Little Movie Date for My Princess</title>
+<style>
+:root{--pink:#ffb6d5;--rose:#f47eae;--cream:#fff4f8;--muted:#e9cbd9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#48203f 0,#241329 48%,#100b16 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+main{width:min(720px,92%);margin:auto;padding:28px 0 48px}
+.page{display:none;min-height:78vh;align-items:center;justify-content:center;flex-direction:column}
+.page.active{display:flex;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel{width:100%;border:1px solid #a95e83aa;background:#28172beF;border-radius:25px;padding:clamp(24px,6vw,43px);box-shadow:0 18px 55px #08040b88;text-align:center}
+.eyebrow,.smallcaps{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f6a9ca}
+h1{font-size:clamp(39px,9vw,66px);font-weight:normal;line-height:1.04;margin:18px 0;color:#ffd8e8}
+h2{font-size:clamp(27px,6vw,36px);font-weight:normal;color:#ffd0e2;margin:13px 0 18px}
+p{font-size:17px;line-height:1.85;color:#f3dfe8;text-align:left}
+.center{text-align:center}
+.heart{font-size:42px;margin:12px 0}
+button{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(120deg,#ffb6d5,#e979aa);color:#321427;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #e979aa33}
+button.secondary{background:#4b3049;color:#ffe7f1;border:1px solid #bd789a;box-shadow:none}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ticket{margin:24px auto 8px;border:1px dashed #f7a9ca;border-radius:18px;padding:25px 18px;background:linear-gradient(135deg,#46223d,#2a1931);max-width:440px}
+.ticket .film{font-size:48px;color:#ffd3e5;margin:10px 0}
+.meta{font:12px Arial,sans-serif;letter-spacing:2px;color:#f3a9c9;text-transform:uppercase}
+.stub{border-top:1px dashed #d78cad;margin-top:18px;padding-top:15px;font-size:12px;color:#f5cddd;letter-spacing:1px}
+.note{font-size:14px;color:#d9b9ca}
+.checks{display:grid;gap:15px;text-align:left;margin:24px auto;max-width:400px}
+label{display:flex;gap:12px;align-items:center;color:#f6dce8;font:15px Arial,sans-serif}
+input{accent-color:#f47eae;width:19px;height:19px}
+.progress{display:flex;gap:7px;justify-content:center;margin:0 0 17px}
+.dot{width:7px;height:7px;border-radius:50%;background:#70435e}.dot.on{background:#ffb6d5;box-shadow:0 0 10px #ffb6d5}
+#reply{min-height:24px;color:#ffd0e2;font-size:15px;text-align:center}
+.footer{font:12px Arial,sans-serif;color:#d6b3c5;margin-top:20px}
+@media(max-width:480px){p{font-size:15px}.page{min-height:82vh}}
+</style>
+</head>
+<body>
+<main>
+  <div class="progress" aria-label="Page progress">
+    <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+
+  <section class="page active" data-page="0">
+    <div class="panel">
+      <div class="eyebrow">A little surprise, made with love</div>
+      <div class="heart">♡</div>
+      <h1>Tonight's<br>Little Escape</h1>
+      <p class="center">A little invitation for my Princess. A little break from the busy world, just for you. ❤️</p>
+      <div class="nav"><button onclick="go(1)">Open your surprise ♡</button></div>
+      <div class="footer">A little something for Maa</div>
+    </div>
+  </section>
+
+  <section class="page" data-page="1">
+    <div class="panel">
+      <div class="smallcaps">A message for you maa</div>
+      <div class="heart">🩷</div>
+      <h2>You don't have to carry it all alone</h2>
+      <p>Maaa, I know these past few days have been really heavy for you. I wish I could be right there beside you, give you the biggest hug and help make everything feel a little lighter.</p>
+      <p>I want you to know this <strong>I'm here for you, always.</strong> If you want to talk, I'll listen. If you want to cry, that's okay too. If you want quiet company, I'll stay with you.</p>
+      <p class="center">You matter Maa. Your feelings matter. ❤️</p>
+      <div class="nav"><button class="secondary" onclick="go(0)">Back</button><button onclick="go(2)">I have a little idea for us →</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="2">
+    <div class="panel">
+      <div class="smallcaps">Your special invitation</div>
+      <div class="heart">🎬</div>
+      <h2>Will you go on a movie date with me?</h2>
+      <p class="center">How about we take a little break together and watch your favourite actor FAHH FAHH Dhanush in <em>OM</em>?</p>
+      <div class="ticket">
+        <div class="meta">Admit two · one little movie date</div>
+        <div class="film">OM</div>
+        <div>Featuring your favourite Dhanush</div>
+        <div class="stub">ONE SCREEN EACH · SAME MOVIE · TOGETHER FROM AFAR</div>
+      </div>
+      <p class="note center">No pressure to be cheerful. Just be yourself, get cosy and let's spend a little time together.</p>
+      <div class="nav"><button class="secondary" onclick="go(1)">Back</button><button onclick="go(3)">Show me our movie-night plan →</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="3">
+    <div class="panel">
+      <div class="smallcaps">Our cosy little plan</div>
+      <div class="heart">🍿</div>
+      <h2>Let's make it a cosy night</h2>
+      <p class="center note">Tick these off whenever you're ready. We can take our time.</p>
+      <div class="checks">
+        <label><input type="checkbox"> Get comfy and find a cosy spot</label>
+        <label><input type="checkbox"> Grab your favourite snacks and a drink</label>
+        <label><input type="checkbox"> FaceTime when you're free.</label>
+        <label><input type="checkbox"> Press play together</label>
+      </div>
+      <p class="center">And if you'd rather talk or rest instead, that's completely okay too. ❤️</p>
+      <div class="nav"><button class="secondary" onclick="go(2)">Back</button><button onclick="go(4)">One last thing, Maa →</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="4">
+    <div class="panel">
+      <div class="smallcaps">Please remember this</div>
+      <div class="heart">❤️</div>
+      <h2>I'm here for you. Always.</h2>
+      <p>Maa, you don't have to be okay every minute. Take things one moment at a time. You deserve patience, kindness and rest maa.</p>
+      <p>You don't have to carry everything on your own when things get overwhelming. Even if I can't be right next to you physically, I am always here to take care of you. Just give me a call anytime, and I'll be right there for you.</p>
+      <p class="center" style="font-size:22px;color:#ffd0e2">You are cared for, Princess. ♡</p>
+      <div class="nav"><button onclick="acceptDate()">Yes, let's have our movie date ♡</button><button class="secondary" onclick="copyMessage()">Copy my little reminder</button></div>
+      <p id="reply" aria-live="polite"></p>
+      <div class="nav"><button class="secondary" onclick="go(0)">Read it again</button></div>
+    </div>
+  </section>
+</main>
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function acceptDate(){document.getElementById('reply').textContent="Awww, it's a date, Princess! ❤️ Tell me when you're comfortable and we'll press play together.";}
+function copyMessage(){
+  const message="Maa, I'm here for you, always. You don't have to pretend to be okay with me. If you want to talk, I'll listen; if you want a distraction, I'll be your movie partner. You deserve care, patience and a little peace. ❤️";
+  const reply=document.getElementById('reply');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(()=>reply.textContent="Your little reminder is copied. ♡").catch(()=>reply.textContent=message);}
+  else reply.textContent=message;
+}
+</script>
+</body>
+</html>
